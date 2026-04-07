@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moakoi - Child Safety Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #E8523A;
+      --primary-light: #fff0ed;
+      --text: #1a1a2e;
+      --text-muted: #666;
+      --border: #e8e8e8;
+      --bg: #fafaf8;
+      --white: #ffffff;
+      --shadow: 0 2px 20px rgba(0,0,0,0.07);
+    }
+    body { font-family: 'DM Sans', 'Noto Sans KR', 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; }
+    header { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+    .header-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: center; gap: 12px; height: 60px; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--primary); letter-spacing: -0.5px; }
+    .logo-divider { width: 1px; height: 18px; background: var(--border); }
+    .logo-subtitle { font-size: 13px; color: var(--text-muted); }
+    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%); color: white; padding: 48px 24px 40px; text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(232,82,58,0.2); border: 1px solid rgba(232,82,58,0.4); color: #ffb3a7; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(22px, 5vw, 34px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .hero-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .hero-app { font-size: 12px; color: rgba(255,255,255,0.35); }
+    .lang-tabs-wrap { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 60px; z-index: 90; }
+    .lang-tabs { max-width: 800px; margin: 0 auto; display: flex; padding: 0 24px; }
+    .lang-tab { padding: 14px 20px; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; user-select: none; }
+    .lang-tab:hover { color: var(--text); }
+    .lang-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+    main { max-width: 800px; margin: 0 auto; padding: 36px 24px 80px; }
+    .section { background: var(--white); border-radius: 16px; padding: 28px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .section-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .section-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .icon-red { background: #fff0ed; }
+    .icon-orange { background: #fff4e6; }
+    .icon-blue { background: #e8f4ff; }
+    .section-title { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.4; padding-top: 8px; }
+    .section p { color: #444; margin-bottom: 12px; font-size: 14px; }
+    .section p:last-child { margin-bottom: 0; }
+    .zero-tolerance { background: linear-gradient(135deg, #fff0ed, #fff5f3); border: 1.5px solid #ffd0c7; border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+    .zero-tolerance-title { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+    .zero-tolerance ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .zero-tolerance ul li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: #333; }
+    .zero-tolerance ul li::before { content: '✕'; color: var(--primary); font-weight: 700; font-size: 11px; margin-top: 3px; flex-shrink: 0; }
+    .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .step { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); }
+    .step-num { width: 24px; height: 24px; background: var(--primary); color: white; font-size: 11px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-text { font-size: 13.5px; color: #444; padding-top: 2px; }
+    .step-text strong { color: var(--text); }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+    .contact-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .contact-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px; }
+    .contact-value { font-size: 13.5px; font-weight: 500; color: var(--text); word-break: break-all; }
+    .contact-value a { color: var(--primary); text-decoration: none; }
+    .authority-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .authority-link { display: flex; align-items: center; gap: 6px; padding: 7px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; color: var(--text); text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+    .authority-link:hover { border-color: var(--primary); background: var(--primary-light); }
+    footer { background: var(--text); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 24px; font-size: 13px; }
+    footer strong { color: rgba(255,255,255,0.8); }
+    @media (max-width: 600px) { .section { padding: 20px 16px; } .lang-tab { padding: 12px 14px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="logo">Moakoi</span>
+    <span class="logo-divider"></span>
+    <span class="logo-subtitle">Child Safety Policy</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">🛡️ Child Safety</div>
+  <h1>Child Safety Policy</h1>
+  <p class="hero-sub">App: Moakoi &nbsp;|&nbsp; Operator: NX TRADE 株式会社</p>
+  <p class="hero-app">com.moakoi.app</p>
+</div>
+
+<div class="lang-tabs-wrap">
+  <div class="lang-tabs">
+    <div class="lang-tab active" data-lang="ko">🇰🇷 한국어</div>
+    <div class="lang-tab" data-lang="ja">🇯🇵 日本語</div>
+    <div class="lang-tab" data-lang="en">🌐 English</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- 한국어 -->
+  <div class="lang-panel active" id="panel-ko">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🔞</div>
+        <div class="section-title">18세 미만 사용 금지</div>
+      </div>
+      <p>Moakoi는 만 18세 이상 성인만 이용 가능한 서비스입니다. 미성년자의 회원가입 및 이용은 엄격히 금지되어 있으며, 미성년자로 확인된 계정은 즉시 삭제됩니다.</p>
+      <p>일본 「인터넷 이성소개사업 규제법」에 따라 본인확인(연령인증)을 의무화하고 있습니다.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🚫</div>
+        <div class="section-title">CSAE 완전 무관용 원칙</div>
+      </div>
+      <p>Moakoi는 아동 성적 학대 및 착취(CSAE, Child Sexual Abuse and Exploitation)에 대해 완전한 <strong>무관용(Zero Tolerance)</strong> 원칙을 적용합니다.</p>
+      <div class="zero-tolerance">
+        <div class="zero-tolerance-title">즉각 계정 영구 정지 및 관계 당국 신고 대상</div>
+        <ul>
+          <li>아동 성착취물(CSAM) 소지·배포·링크 공유</li>
+          <li>미성년자 대상 그루밍(Grooming) 시도</li>
+          <li>미성년자로부터 성적 콘텐츠 요청</li>
+          <li>미성년자 인신매매 또는 착취 조장</li>
+        </ul>
+      </div>
+      <p>위반이 확인되면 계정을 즉시 영구 정지하고, 법적 조치 및 관계 당국(경찰·검찰 등)에 신고합니다. 재가입이 영구적으로 금지됩니다.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-orange">📢</div>
+        <div class="section-title">CSAM 발견 시 대처 방법</div>
+      </div>
+      <p>앱 내에서 아동 성착취물(CSAM) 또는 의심 콘텐츠를 발견하셨다면 즉시 신고해주세요.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>앱 내 신고:</strong> 해당 게시물 또는 사용자를 앱 내 신고 기능으로 즉시 신고</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>이메일 신고:</strong> <a href="mailto:safety@moakoi.com" style="color:var(--primary)">safety@moakoi.com</a> 으로 상세 내용 전송</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>관계 당국 신고:</strong> 아래 기관에 직접 신고 가능</div></div>
+      </div>
+      <div class="authority-links">
+        <a class="authority-link" href="https://www.kocsc.or.kr" target="_blank">🇰🇷 방송통신심의위원회 (한국)</a>
+        <a class="authority-link" href="https://www.internethotline.jp" target="_blank">🇯🇵 IHC (일본)</a>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">📬</div>
+        <div class="section-title">아동 안전 신고 연락처</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="contact-label">앱 이름</div><div class="contact-value">Moakoi</div></div>
+        <div class="contact-item"><div class="contact-label">운영사</div><div class="contact-value">NX TRADE 株式会社</div></div>
+        <div class="contact-item"><div class="contact-label">신고 이메일</div><div class="contact-value"><a href="mailto:safety@moakoi.com">safety@moakoi.com</a></div></div>
+        <div class="contact-item"><div class="contact-label">패키지명</div><div class="contact-value">com.moakoi.app</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 日本語 -->
+  <div class="lang-panel" id="panel-ja">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🔞</div>
+        <div class="section-title">18歳未満の利用禁止</div>
+      </div>
+      <p>Moakoiは18歳以上の成人のみご利用いただけるサービスです。未成年者の会員登録および利用は厳しく禁止されており、未成年者と確認されたアカウントは即時削除されます。</p>
+      <p>日本の「インターネット異性紹介事業を利用して児童を誘引する行為の規制等に関する法律」に基づき、本人確認（年齢確認）を義務化しています。</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🚫</div>
+        <div class="section-title">CSAEに対する完全ゼロトレランス方針</div>
+      </div>
+      <p>Moakoiは児童性的虐待・搾取（CSAE: Child Sexual Abuse and Exploitation）に対して、完全な<strong>ゼロトレランス（Zero Tolerance）</strong>方針を適用します。</p>
+      <div class="zero-tolerance">
+        <div class="zero-tolerance-title">即時アカウント永久停止および当局通報の対象</div>
+        <ul>
+          <li>児童性的虐待素材（CSAM）の所持・配布・リンク共有</li>
+          <li>未成年者を対象としたグルーミング行為</li>
+          <li>未成年者への性的コンテンツの要求</li>
+          <li>未成年者の人身売買または搾取の助長</li>
+        </ul>
+      </div>
+      <p>違反が確認された場合、アカウントを即時永久停止し、法的措置および関係当局（警察・検察等）へ通報します。再登録は永久に禁止されます。</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-orange">📢</div>
+        <div class="section-title">CSAMを発見した場合の対処法</div>
+      </div>
+      <p>アプリ内で児童性的虐待素材（CSAM）または疑わしいコンテンツを発見した場合は、直ちに通報してください。</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>アプリ内通報：</strong>該当の投稿またはユーザーをアプリ内通報機能で即時通報</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>メール通報：</strong><a href="mailto:safety@moakoi.com" style="color:var(--primary)">safety@moakoi.com</a> へ詳細内容を送信</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>関係当局への通報：</strong>下記機関へ直接通報することも可能です</div></div>
+      </div>
+      <div class="authority-links">
+        <a class="authority-link" href="https://www.internethotline.jp" target="_blank">🇯🇵 IHC インターネットホットライン (日本)</a>
+        <a class="authority-link" href="https://www.kocsc.or.kr" target="_blank">🇰🇷 放送通信審議委員会 (韓国)</a>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">📬</div>
+        <div class="section-title">児童安全に関する通報窓口</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="contact-label">アプリ名</div><div class="contact-value">Moakoi</div></div>
+        <div class="contact-item"><div class="contact-label">運営会社</div><div class="contact-value">NX TRADE 株式会社</div></div>
+        <div class="contact-item"><div class="contact-label">通報メール</div><div class="contact-value"><a href="mailto:safety@moakoi.com">safety@moakoi.com</a></div></div>
+        <div class="contact-item"><div class="contact-label">パッケージ名</div><div class="contact-value">com.moakoi.app</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- English -->
+  <div class="lang-panel" id="panel-en">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🔞</div>
+        <div class="section-title">Prohibited for Users Under 18</div>
+      </div>
+      <p>Moakoi is a service exclusively for adults aged 18 and older. Registration and use by minors is strictly prohibited. Any account confirmed to belong to a minor will be immediately deleted.</p>
+      <p>In compliance with Japan's Internet Dating Services Business Regulation Act, age verification is mandatory for all users.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-red">🚫</div>
+        <div class="section-title">Zero Tolerance Policy for CSAE</div>
+      </div>
+      <p>Moakoi enforces a strict <strong>Zero Tolerance</strong> policy against Child Sexual Abuse and Exploitation (CSAE).</p>
+      <div class="zero-tolerance">
+        <div class="zero-tolerance-title">Subject to immediate permanent ban and law enforcement reporting</div>
+        <ul>
+          <li>Possession, distribution, or sharing of Child Sexual Abuse Material (CSAM)</li>
+          <li>Grooming of minors</li>
+          <li>Soliciting sexual content from minors</li>
+          <li>Facilitating trafficking or exploitation of minors</li>
+        </ul>
+      </div>
+      <p>Upon confirmed violation, the account will be immediately and permanently banned, and the matter will be reported to law enforcement. Re-registration is permanently prohibited.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-orange">📢</div>
+        <div class="section-title">How to Report CSAM</div>
+      </div>
+      <p>If you encounter Child Sexual Abuse Material (CSAM) or suspicious content within the app, please report it immediately.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>In-app report:</strong> Use the in-app reporting feature to immediately report the post or user</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Email report:</strong> Send details to <a href="mailto:safety@moakoi.com" style="color:var(--primary)">safety@moakoi.com</a></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Report to authorities:</strong> You may also report directly to the organizations below</div></div>
+      </div>
+      <div class="authority-links">
+        <a class="authority-link" href="https://www.internethotline.jp" target="_blank">🇯🇵 IHC Internet Hotline (Japan)</a>
+        <a class="authority-link" href="https://www.kocsc.or.kr" target="_blank">🇰🇷 KOCSC (Korea)</a>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon icon-blue">📬</div>
+        <div class="section-title">Child Safety Contact</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="contact-label">App Name</div><div class="contact-value">Moakoi</div></div>
+        <div class="contact-item"><div class="contact-label">Operator</div><div class="contact-value">NX TRADE 株式会社</div></div>
+        <div class="contact-item"><div class="contact-label">Safety Email</div><div class="contact-value"><a href="mailto:safety@moakoi.com">safety@moakoi.com</a></div></div>
+        <div class="contact-item"><div class="contact-label">Package ID</div><div class="contact-value">com.moakoi.app</div></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Moakoi</strong> &nbsp;·&nbsp; NX TRADE 株式会社<br>
+  <span style="margin-top:6px;display:block">© 2025 Moakoi. All rights reserved.</span>
+</footer>
+
+<script>
+  document.querySelectorAll('.lang-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      const lang = this.dataset.lang;
+      document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + lang).classList.add('active');
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
